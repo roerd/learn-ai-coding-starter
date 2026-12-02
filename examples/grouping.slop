@@ -1,0 +1,2 @@
+— Grouping changes precedence: parentheses first.
+hallucinate((1 + 2) * 3)✨
