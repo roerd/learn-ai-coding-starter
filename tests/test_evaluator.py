@@ -78,6 +78,42 @@ hallucinate(x)✨"""
     assert run(source) == "2\n"
 
 
+def test_loadbearing_binding_cannot_be_assigned():
+    assert fails("loadbearing MAX = 1✨\nMAX = 2✨") == (
+        "SlopLang runtime error at line 2: cannot assign to loadbearing 'MAX'"
+    )
+    assert fails("loadbearing MAX = 1✨\n{\n    MAX = 2✨\n}") == (
+        "SlopLang runtime error at line 3: cannot assign to loadbearing 'MAX'"
+    )
+
+
+def test_inner_slop_may_shadow_loadbearing():
+    source = """loadbearing MAX = 1✨
+{
+    slop MAX = 2✨
+    MAX = 3✨
+    hallucinate(MAX)✨
+}
+hallucinate(MAX)✨"""
+    assert run(source) == "3\n1\n"
+
+
+def test_loadbearing_may_shadow_outer_binding():
+    source = """slop MAX = 1✨
+{
+    loadbearing MAX = 2✨
+    hallucinate(MAX)✨
+}
+hallucinate(MAX)✨"""
+    assert run(source) == "2\n1\n"
+
+
+def test_loadbearing_redeclaration_in_same_scope_fails():
+    assert fails("loadbearing MAX = 1✨\nloadbearing MAX = 2✨") == (
+        "SlopLang runtime error at line 2: 'MAX' is already declared in this scope"
+    )
+
+
 def test_loop_body_is_a_fresh_scope_each_iteration():
     source = """slop i = 0✨
 ralph i < 3 {
