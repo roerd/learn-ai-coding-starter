@@ -1,0 +1,6 @@
+— double multiplies a number by 2.
+clanker double(n) {
+    ship n * 2✨
+}
+
+hallucinate(double(13))✨
