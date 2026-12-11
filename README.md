@@ -10,6 +10,12 @@ Files use the `.slop` extension and run with:
 uv run sloperator.py path/to/program.slop
 ```
 
+Check a file's syntax without running it:
+
+```bash
+uv run sloperator.py --check path/to/program.slop
+```
+
 ### Example
 
 ```slop
@@ -75,7 +81,7 @@ No implicit conversions.
 
 ### Variables
 
-`slop` declares a mutable variable and `loadbearing` declares an immutable one; both require an initializer. A scope cannot declare a name twice, but an inner block may shadow an outer name. Assigning to a `loadbearing` binding is a runtime error (`cannot assign to loadbearing 'MAX'`).
+`slop` declares a mutable variable and `loadbearing` declares an immutable one; both require an initializer. A scope cannot declare a name twice, but an inner block may shadow an outer name.
 
 ```slop
 slop score = 10✨
@@ -84,7 +90,7 @@ score = score + 5✨
 score = score + 1✨
 ```
 
-Assignment is a statement, not an expression: `name = expression✨`. It updates the nearest existing `slop` variable. Reading or assigning an undefined name is a runtime error.
+Assignment is a statement, not an expression: `name = expression✨`. It updates the nearest existing binding; assigning to a `loadbearing` binding is a runtime error (`cannot assign to loadbearing 'MAX'`). Reading or assigning an undefined name is also a runtime error.
 
 Every brace block is a lexical scope. Assignment searches the current scope, then each enclosing scope.
 
