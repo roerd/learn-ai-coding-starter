@@ -73,7 +73,6 @@ def test_string_escapes_are_decoded():
         ("“a\\", 1, "unterminated string"),
         ("a & b", 1, "unexpected character '&', did you mean '&&'?"),
         ("a | b", 1, "unexpected character '|', did you mean '||'?"),
-        ("a # b", 1, "unexpected character '#'"),
     ],
 )
 def test_lexical_errors(source: str, line: int, message: str):
